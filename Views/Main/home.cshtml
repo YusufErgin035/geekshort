@@ -1,0 +1,103 @@
+@model webApp.Models.ApplicationUser
+@{
+    ViewData["Title"] = "Welcome!";
+}
+<div class="text-center">
+    <div>
+      <h1 class="display-4">Welcome @Model.UserName!</h1> 
+      <div class="d-flex align-items-center" style="gap: 8px;">
+      <span class="btn btn-light m-0" 
+            type="button"
+            style="height: 40px; display: flex; align-items: center;"
+            data-bs-toggle="modal"
+            data-bs-target="#modalId"
+            >
+            Make a ShortLink
+            </span>
+      </div>
+    </div>
+    <div
+      class="modal fade"
+      id="modalId"
+      tabindex="-1"
+      aria-labelledby="modalTitleId"
+      aria-hidden="true"
+    >
+      <div class="modal-dialog modal-md" role="document">
+        <form asp-action="AddLink" method="post">
+          <div class="modal-content" style="background-color: #ebebeb">
+            <div class="modal-header">
+              <h5 class="modal-title" id="modalTitleId">Add a New Link</h5>
+              <button
+                type="button"
+                class="btn-close"
+                data-bs-dismiss="modal"
+                aria-label="Close"
+              ></button>
+            </div>
+            <div class="modal-body">
+              <div class="mb-3">
+                <label for="device" class="col-form-label">Link:</label>
+                <input
+                  class="form-control rounded"
+                  type="text"
+                  name="URL"
+                  id="device"
+                  placeholder="https://www.example.com"
+                  required
+                />
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button
+                type="button"
+                class="btn btn-secondary"
+                data-bs-dismiss="modal"
+              >
+                Close
+              </button>
+              <button type="submit" class="btn btn-primary">Save</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+    @if(ViewData["Message"] != null)
+    {
+        <div class="alert alert-danger">@ViewData["Message"]</div>
+    }
+</div>
+<div class="table-responsive rounded-4 overflow-hidden mt-3 mb-3">
+        <table class="table table-hover table-borderless mb-0">
+            <thead class="table-info">
+                <tr>
+                  <th class="align-middle" scope="col">URL</th>
+                  <th class="align-middle" scope="col">ShortLink</th>
+                  <th class="align-middle" scope="col">Expire Time</th>
+                </tr>
+            </thead>
+            <tbody>
+            @if (Model.links == null || !Model.links.Any())
+            {
+                <tr>
+                    <td colspan="3" class="text-center">No links in your account!</td>
+                </tr>
+            }
+            else
+            {
+                foreach(Link item in Model.links)
+                {
+                    <tr>
+                        <td class="align-middle">@item.URL</td>
+                        <td class="align-middle" style="max-width: 300px; word-break: break-word">
+                            <a href="/@item.shortlink" class="nav-link text-dark" target="_blank">@item.shortlink</a>
+                        </td> 
+                        <td class="align-middle" style="width: 25px">
+                            @item.ExpireAt
+                        </td>
+                    </tr>
+                }
+            }
+            </tbody>
+        </table>
+</div>

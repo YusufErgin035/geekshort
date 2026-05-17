@@ -1,0 +1,58 @@
+@model webApp.Models.LoginViewModel
+@{
+    ViewData["Title"] = "Login";
+}
+<h2 class="mb-3">Login to a Account</h2>
+<form asp-action="Login" method="post">
+    <div class="mb-3 row justify-content-start">
+        <label for="UserName" class="col-sm-2 col-form-label">User Name</label>
+        <div class="col-sm-4">
+            <input asp-for="UserName" class="form-control form-control-sm" id="UserName" />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="mb-3 row justify-content-start">
+        <label for="Password" class="col-sm-2 col-form-label">Password</label>
+        <div class="col-sm-4">
+            <input asp-for="Password" type="password" class="form-control form-control-sm" id="Password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+    </div>
+    <button type="submit" class="btn btn-primary">Login</button>
+</form>
+<form asp-controller="Account" asp-action="Register" method="get">
+    <button type="submit" class="btn btn-secondary" style="margin-top:10px;">Register</button>
+</form>
+@if (ViewData.ModelState.ErrorCount > 0)
+{
+    <div id="toast-container" class="toast-container position-fixed top-0 end-0 p-3" style="z-index: 1100;">
+        @foreach (var error in ViewData.ModelState.Values.SelectMany(v => v.Errors))
+        {
+            <div class="toast align-items-center text-bg-danger border-0 mb-2"
+                 role="alert"
+                 aria-live="assertive"
+                 aria-atomic="true"
+                 data-bs-autohide="true"
+                 data-bs-delay="4000">
+                <div class="d-flex">
+                    <div class="toast-body">
+                        @error.ErrorMessage
+                    </div>
+                    <button type="button"
+                            class="btn-close btn-close-white me-2 m-auto"
+                            data-bs-dismiss="toast"
+                            aria-label="Close"></button>
+                </div>
+            </div>
+        }
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var toastElList = [].slice.call(document.querySelectorAll('.toast'));
+            toastElList.forEach(function (toastEl) {
+                var toast = new bootstrap.Toast(toastEl);
+                toast.show();
+            });
+        });
+    </script>
+}

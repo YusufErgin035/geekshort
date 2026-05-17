@@ -1,0 +1,16 @@
+@{
+    ViewData["Title"] = "Yönlendiriliyorsunuz...";
+    var targetUrl = ViewData["TargetUrl"]?.ToString();
+}
+
+<div class="container mt-5 text-center">
+    <h2>Yönlendiriliyorsunuz...</h2>
+    <p>5 saniye içinde <a href="@targetUrl">@targetUrl</a> adresine yönlendirileceksiniz.</p>
+    <p>Yönlendirilmezseniz <a href="@targetUrl">buraya tıklayın</a>.</p>
+</div>
+
+<script>
+    setTimeout(function() {
+        window.location.href = "@targetUrl";
+    }, 5000);
+</script>
