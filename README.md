@@ -1,6 +1,6 @@
 # GeekShort URL Kısaltma Servisi
 
-Bu proje, ASP.NET Core MVC kullanılarak geliştirilmiş bir URL kısaltma servisidir. Kullanıcıların uzun URL'leri daha kısa ve yönetilebilir bağlantılara dönüştürmesini sağlar.
+Bu proje, ASP.NET Core MVC kullanılarak geliştirilmiş bir URL kısaltma servisidir. Kullanıcıların uzun URL'leri daha kısa ve yönetilebilir bağlantılara dönüştürmesini sağlar. Bu uygulama 2025 Eylül ayında sonlandırılmıştır
 
 ## Teknolojiler
 
